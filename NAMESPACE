@@ -19,6 +19,7 @@ export(palette_names)
 export(personal_palettes)
 export(plot_categ)
 export(plot_cont)
+export(save_pub_fig)
 export(sb_palettes)
 export(scale_color_collection)
 export(scale_color_sb)
@@ -52,30 +53,44 @@ import(rlang)
 import(scales)
 import(survival)
 import(tidyr)
-importFrom(dplyr,between)
-importFrom(dplyr,mutate)
+importFrom(dplyr,
+  between,
+  mutate
+)
 importFrom(forcats,fct_inorder)
-importFrom(ggplot2,ggsave)
-importFrom(ggplot2,scale_x_continuous)
-importFrom(ggplot2,scale_y_continuous)
-importFrom(grDevices,gray.colors)
-importFrom(grDevices,nclass.FD)
-importFrom(grDevices,nclass.Sturges)
-importFrom(grDevices,nclass.scott)
-importFrom(graphics,hist)
-importFrom(graphics,par)
-importFrom(graphics,title)
+importFrom(ggplot2,
+  ggsave,
+  scale_x_continuous,
+  scale_y_continuous
+)
+importFrom(grDevices,
+  gray.colors,
+  nclass.FD,
+  nclass.Sturges,
+  nclass.scott
+)
+importFrom(graphics,
+  hist,
+  par,
+  title
+)
 importFrom(magrittr,"%>%")
 importFrom(purrr,map_dbl)
 importFrom(rlang,.data)
-importFrom(scales,comma_format)
-importFrom(scales,number)
-importFrom(scales,percent)
-importFrom(stats,as.formula)
-importFrom(stats,pchisq)
-importFrom(stats,quantile)
-importFrom(stats,sd)
-importFrom(stats,time)
+importFrom(scales,
+  comma_format,
+  number,
+  percent
+)
+importFrom(stats,
+  as.formula,
+  pchisq,
+  quantile,
+  sd,
+  time
+)
 importFrom(stringr,str_wrap)
-importFrom(tibble,tibble)
-importFrom(tibble,tribble)
+importFrom(tibble,
+  tibble,
+  tribble
+)

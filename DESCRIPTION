@@ -5,7 +5,6 @@ Description: What the package does (one paragraph).
 Authors@R: person("First", "Last", , "first.last@example.com", c("aut", "cre"))
 License: MIT + file LICENSE
 Encoding: UTF-8
-LazyData: true
 ByteCompile: true
 Imports: 
     dplyr,
@@ -14,32 +13,37 @@ Imports:
     ggplot2,
     ggpubr,
     grDevices,
-    hrbrthemes, 
+    hrbrthemes,
     janitor,
     magrittr,
-    patchwork, 
+    patchwork,
     purrr,
     rlang,
     survival,
     tibble,
     tidyr,
-    scales, 
-    stringr
+    scales,
+    stringr,
+    fs,
+    ragg
 Suggests:
-    beyonce, 
-    here, 
-    knitr, 
-    pacman, 
-    palmerpenguins, 
-    readxl, 
-    tidyverse
-RoxygenNote: 7.3.3
+    beyonce,
+    ggsurvfit,
+    here,
+    knitr,
+    pacman,
+    palmerpenguins,
+    readxl,
+    svglite,
+    testthat (>= 3.0.0),
+    tidyverse,
+    tiff,
+    withr
 URL: https://github.com/emilelatour/laviz
 BugReports: https://github.com/emilelatour/laviz/issues
 Remotes: dill/beyonce
-VignetteBuilder: knitr
 Depends: 
-    R (>= 2.10)
+    R (>= 4.1.0)
 Collate: 
     'calc_bin_width.R'
     'get_palette.R'
@@ -60,6 +64,7 @@ Collate:
     'palettes-master.R'
     'rudis-theme-wrapper-PS.R'
     'rudis-theme-wrapper-RC.R'
+    'save_pub_fig.R'
     'scale_comma.R'
     'scale_pct.R'
     'scale_tight.R'
@@ -68,3 +73,5 @@ Collate:
     'utils.R'
     'view-shape-and-linetypes.R'
     'view_palette.R'
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2
