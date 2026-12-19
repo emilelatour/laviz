@@ -12,6 +12,7 @@ save_pub_fig(
   height = 3.5,
   units = c("in", "cm", "mm"),
   dpi = 600,
+  scale = 1,
   dir = here::here("figures"),
   bg = "white",
   ...
@@ -34,6 +35,12 @@ Kaplan-Meier plot with a risk table, 7 x 7 usually reads better.}
 
 \item{dpi}{Resolution for raster formats (TIFF, PNG). Vector formats (PDF,
 EPS, SVG) ignore it. Default 600.}
+
+\item{scale}{Shrinks text, points, and lines by this factor while keeping
+the file at `width` x `height`. Use it when a figure looks right in the
+RStudio plot pane but too heavy at journal size: `scale = 1.5` makes a
+7 x 3 file look like the plot drawn at 10.5 x 4.5. Default 1 (no change).
+Not the same as `ggsave(scale = )`, which enlarges the file instead.}
 
 \item{dir}{Output directory, created if it does not exist. Default
 `here::here("figures")`.}
@@ -65,13 +72,20 @@ patchwork objects are saved unchanged.
   characters such as the "greater than or equal" sign correctly
 * EPS: [grDevices::cairo_ps()]
 * SVG: [svglite::svglite()] (requires the svglite package)
+
+With `scale` other than 1, TIFF, PNG, and SVG use the device's own
+`scaling` argument. `cairo_pdf()` and `cairo_ps()` have no such argument,
+so PDF and EPS are drawn with [svglite::svglite()] at the scaled size and
+converted with [rsvg::rsvg_pdf()] / [rsvg::rsvg_eps()] (requires the
+svglite and rsvg packages). The result is still vector with embedded
+fonts. rsvg finds fonts through the system, so a font registered only
+inside R (e.g. with showtext) may be substituted; check the PDF.
 }
 
 \section{Caveats}{
 
-Check the result at 100% zoom before you submit. If the axis text, legend
-text, or line widths look too small at the final size, adjust the theme
-(e.g. `theme(text = element_text(size = 10))`) rather than the dimensions.
+Check the result at 100% zoom before you submit, or use [preview_pub_fig()]
+to see the figure at its real size before saving.
 }
 
 \examples{
@@ -84,6 +98,9 @@ save_pub_fig(p, "fig_1_scatter")
 
 # TIFF for the journal plus a vector PDF
 save_pub_fig(p, "fig_1_scatter", formats = c("tiff", "pdf"))
+
+# Looked good in the plot pane but heavy at 7 x 3? Shrink the contents.
+save_pub_fig(p, "fig_1_scatter", width = 7, height = 3, scale = 1.5)
 
 # Single-column figure
 save_pub_fig(p, "fig_1_scatter_single", width = 3.5, height = 3.5)
